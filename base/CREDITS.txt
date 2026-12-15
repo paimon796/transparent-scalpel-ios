@@ -1,0 +1,20 @@
+CREDITS & LICENSES
+==================
+
+Title:
+  CN: 《你与夏天，与透明的手术刀。》
+  JP: 『君と夏と、透明なメス。』
+  EN: You, Summer, and a Transparent Scalpel.
+
+Engine:
+  Ren'Py 8.3.7 (MIT License) — https://www.renpy.org/
+
+Original Assets:
+  - Scenario & Localization (zh_CN / ja / en): Original
+  - Character Sprites, Backgrounds, Event CGs, Custom 2012 UI: Original
+  - Original Soundtrack (6 BGM) & Sound Effects (12 SFX/Ambience): Original synthesized PCM WAV
+
+Third-Party Open-Source Fonts:
+  - Noto Sans SC Regular & Bold (Google Noto Fonts)
+    License: SIL Open Font License 1.1 (OFL-1.1)
+    https://fonts.google.com/noto/specimen/Noto+Sans+SC

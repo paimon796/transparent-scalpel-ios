@@ -1,0 +1,8 @@
+.DS_Store
+build/
+dist/
+*.ipa
+xcuserdata/
+project.xcworkspace/xcuserdata/
+# Debug prebuilt libs are ~150MB and not needed for Release IPA builds
+prebuilt/debug/

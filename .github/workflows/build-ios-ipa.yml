@@ -1,0 +1,50 @@
+name: Build iOS IPA (Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout Xcode Project
+        uses: actions/checkout@v4
+
+      - name: Select Latest Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project project.xcodeproj
+
+      - name: Build Unsigned ARM64 iOS Release App
+        run: |
+          xcodebuild \
+            -project project.xcodeproj \
+            -target TransparentScalpel \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            SYMROOT="$PWD/build" \
+            build
+
+      - name: Package Payload into IPA
+        run: |
+          mkdir -p dist/Payload
+          cp -R "build/Release-iphoneos/TransparentScalpel.app" dist/Payload/
+          cd dist
+          zip -r -q "../TransparentScalpel-1.0.0-unsigned.ipa" Payload
+          cd ..
+          ls -lh TransparentScalpel-1.0.0-unsigned.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TransparentScalpel-iOS-IPA
+          path: TransparentScalpel-1.0.0-unsigned.ipa
+          retention-days: 30
